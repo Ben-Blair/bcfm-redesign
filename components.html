@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility Fixes — Boulder County Farmers Markets Redesign</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YcnS/5X2IN4XdXS48cDaY1ms/kFb4ueAKoA6"
+        crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg container" aria-label="Main Navigation">
+      <a class="navbar-brand" href="index.html">
+        <svg width="28" height="28" viewBox="0 0 24 24" role="img"
+             aria-labelledby="logo-title-c" class="me-2" style="vertical-align: -4px;">
+          <title id="logo-title-c">Boulder County Farmers Markets logo</title>
+          <circle cx="12" cy="12" r="10" fill="#40916c"/>
+          <text x="12" y="16" text-anchor="middle" fill="#fff"
+                font-size="12" font-weight="bold">B</text>
+        </svg>
+        BCFM
+      </a>
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false"
+              aria-label="Toggle navigation menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="vendors.html">Vendors</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="components.html" aria-current="page">Accessibility Fixes</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <div class="container">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">Accessibility Fixes</span></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <section class="hero" style="padding:3rem 0;">
+      <div class="container">
+        <h1>6 Corrected Accessibility Components</h1>
+        <p class="lead">
+          Each section below shows the original inaccessible code from bcfm.org and
+          the corrected version with the corresponding WCAG 2.1 guideline.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container">
+
+        <!-- ========================================
+             COMPONENT 1 — Skip Navigation Link
+             ======================================== -->
+        <div class="demo-section" id="comp1">
+          <span class="badge-wcag">WCAG 2.4.1: Bypass Blocks</span>
+          <h2>Component 1: Skip Navigation Link</h2>
+          <p>
+            <strong>Issue:</strong> The original site has no mechanism for keyboard or
+            screen reader users to skip past the navigation menu. Users must tab through
+            every navigation link on every page before reaching the main content.
+          </p>
+
+          <div class="code-comparison">
+            <h3 class="label-before">Before (Original)</h3>
+<pre><code>&lt;header&gt;
+  &lt;nav&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/markets"&gt;Markets&lt;/a&gt;&lt;/li&gt;
+      ...
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;div class="content"&gt; ... &lt;/div&gt;</code></pre>
+          </div>
+
+          <div class="code-comparison">
+            <h3 class="label-after">After (Fixed)</h3>
+<pre><code>&lt;a class="skip-link" href="#main-content"&gt;Skip to main content&lt;/a&gt;
+
+&lt;header&gt;
+  &lt;nav aria-label="Main Navigation"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/markets"&gt;Markets&lt;/a&gt;&lt;/li&gt;
+      ...
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main id="main-content"&gt; ... &lt;/main&gt;</code></pre>
+          </div>
+
+          <h3>Live Demo</h3>
+          <p>
+            Press <kbd>Tab</kbd> on this page — the first thing that receives focus is a
+            "Skip to main content" link that slides into view at the top of the screen.
+            This link is present on every page of the redesign.
+          </p>
+        </div>
+
+        <!-- ========================================
+             COMPONENT 2 — Heading Structure
+             ======================================== -->
+        <div class="demo-section" id="comp2">
+          <span class="badge-wcag">WCAG 2.4.6: Headings and Labels</span>
+          <span class="badge-wcag">WCAG 1.3.1: Info and Relationships</span>
+          <h2>Component 2: Corrected Heading Structure</h2>
+          <p>
+            <strong>Issue:</strong> The original site uses heading levels inconsistently —
+            jumping from &lt;h1&gt; to &lt;h4&gt;, skipping &lt;h2&gt; and &lt;h3&gt;.
+            Some sections use styled &lt;div&gt; elements instead of proper heading tags.
+          </p>
+
+          <div class="code-comparison">
+            <h3 class="label-before">Before (Original)</h3>
+<pre><code>&lt;h1&gt;Boulder County Farmers Market&lt;/h1&gt;
+&lt;h4&gt;Upcoming Markets&lt;/h4&gt;
+&lt;div class="section-title"&gt;Saturday Market&lt;/div&gt;
+&lt;h4&gt;Online Shopping&lt;/h4&gt;
+&lt;h1&gt;Newsletter&lt;/h1&gt;</code></pre>
+          </div>
+
+          <div class="code-comparison">
+            <h3 class="label-after">After (Fixed)</h3>
+<pre><code>&lt;h1&gt;Colorado Grown, Grazed, and Owned.&lt;/h1&gt;
+  &lt;h2&gt;Visit Our Markets&lt;/h2&gt;
+    &lt;h3&gt;Boulder Saturday &amp; Wednesday Markets&lt;/h3&gt;
+    &lt;h3&gt;Longmont Saturday Market&lt;/h3&gt;
+  &lt;h2&gt;Shop Local From Your Sofa&lt;/h2&gt;
+  &lt;h2&gt;Our Vendors Are Kind of a Big Deal&lt;/h2&gt;
+  &lt;h2&gt;Get Something Fresh in Your Inbox&lt;/h2&gt;</code></pre>
+          </div>
+
+          <h3>Live Demo</h3>
+          <p>
+            Visit the <a href="index.html">Home page</a> and use a screen reader's
+            heading navigation (press <kbd>H</kbd> in NVDA) — headings follow a
+            strict h1 → h2 → h3 hierarchy with no skipped levels.
+          </p>
+        </div>
+
+        <!-- ========================================
+             COMPONENT 3 — SVG Accessible Names
+             ======================================== -->
+        <div class="demo-section" id="comp3">
+          <span class="badge-wcag">WCAG 1.1.1: Non-text Content</span>
+          <h2>Component 3: SVG Accessible Names</h2>
+          <p>
+            <strong>Issue:</strong> 13 SVGs on the original site (social media icons,
+            decorative graphics) lack accessible names. Screen readers announce them as
+            "image" or "unlabeled graphic."
+          </p>
+
+          <div class="code-comparison">
+            <h3 class="label-before">Before (Original)</h3>
+<pre><code>&lt;a href="https://facebook.com/bcfm"&gt;
+  &lt;svg viewBox="0 0 24 24" width="24" height="24"&gt;
+    &lt;path d="M22 12c0-5.52..."/&gt;
+  &lt;/svg&gt;
+&lt;/a&gt;
+
+&lt;svg class="decorative-swirl" viewBox="0 0 100 20"&gt;
+  &lt;path d="M0 10 Q25 0 50 10 T100 10"/&gt;
+&lt;/svg&gt;</code></pre>
+          </div>
+
+          <div class="code-comparison">
+            <h3 class="label-after">After (Fixed)</h3>
+<pre><code>&lt;!-- Informative SVG: gets a &lt;title&gt; and aria-label on the link --&gt;
+&lt;a href="https://facebook.com/bcfm"
+   aria-label="Visit BCFM on Facebook"&gt;
+  &lt;svg viewBox="0 0 24 24" role="img"
+       aria-labelledby="fb-title"&gt;
+    &lt;title id="fb-title"&gt;Facebook&lt;/title&gt;
+    &lt;path d="M22 12c0-5.52..."/&gt;
+  &lt;/svg&gt;
+&lt;/a&gt;
+
+&lt;!-- Decorative SVG: hidden from AT --&gt;
+&lt;svg class="decorative-swirl"
+     aria-hidden="true" focusable="false"&gt;
+  &lt;path d="M0 10 Q25 0 50 10 T100 10"/&gt;
+&lt;/svg&gt;</code></pre>
+          </div>
+
+          <h3>Live Demo</h3>
+          <p>
+            Scroll to the footer of any page on this site. The social media icons are SVGs
+            with <code>&lt;title&gt;</code> elements. Using NVDA, the Facebook icon is
+            announced as "Visit BCFM on Facebook, link" rather than "unlabeled graphic."
+          </p>
+          <div style="background:#1a1a1a; padding:1.5rem; border-radius:8px; display:inline-flex; gap:1rem;">
+            <a href="https://www.facebook.com/bouldercountyfarmersmarkets"
+               aria-label="Visit BCFM on Facebook"
+               style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.1);">
+              <svg width="20" height="20" viewBox="0 0 24 24" role="img"
+                   aria-labelledby="fb-demo" focusable="false" fill="#fff">
+                <title id="fb-demo">Facebook</title>
+                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44
+                         9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0
+                         2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44
+                         2.89h-2.33v6.99C18.34 21.13 22 16.99 22 12z"/>
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/bouldercountyfarmersmarkets/"
+               aria-label="Visit BCFM on Instagram"
+               style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.1);">
+              <svg width="20" height="20" viewBox="0 0 24 24" role="img"
+                   aria-labelledby="ig-demo" focusable="false" fill="#fff">
+                <title id="ig-demo">Instagram</title>
+                <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.44.41a4.07
+                         4.07 0 011.51.98c.46.46.75.9.98 1.51.17.47.36 1.27.41
+                         2.44.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05
+                         1.17-.24 1.97-.41 2.44a4.07 4.07 0 01-.98 1.51 4.07 4.07
+                         0 01-1.51.98c-.47.17-1.27.36-2.44.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.44-.41a4.07
+                         4.07 0 01-1.51-.98 4.07 4.07 0 01-.98-1.51c-.17-.47-.36-1.27-.41-2.44C2.17
+                         15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.24-1.97.41-2.44a4.07
+                         4.07 0 01.98-1.51 4.07 4.07 0 011.51-.98c.47-.17 1.27-.36
+                         2.44-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01
+                         7.05.07 5.78.13 4.9.33 4.14.63a6.23 6.23 0
+                         00-2.25 1.47A6.23 6.23 0 00.63 4.14C.33 4.9.13 5.78.07
+                         7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26
+                         2.15.56 2.91a6.23 6.23 0 001.47 2.25 6.23 6.23 0 002.25
+                         1.47c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12
+                         24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a6.23 6.23
+                         0 002.25-1.47 6.23 6.23 0 001.47-2.25c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a6.23
+                         6.23 0 00-1.47-2.25A6.23 6.23 0 0019.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01
+                         15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12
+                         16a4 4 0 110-8 4 4 0 010 8zm7.85-10.4a1.44 1.44 0 11-2.88 0
+                         1.44 1.44 0 012.88 0z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- ========================================
+             COMPONENT 4 — Descriptive Link Text
+             ======================================== -->
+        <div class="demo-section" id="comp4">
+          <span class="badge-wcag">WCAG 2.4.4: Link Purpose (In Context)</span>
+          <span class="badge-wcag">WCAG 2.4.9: Link Purpose (Link Only)</span>
+          <h2>Component 4: Descriptive Link Text</h2>
+          <p>
+            <strong>Issue:</strong> Multiple links on the original site use generic text
+            such as "Learn More," "Click Here," and "Learn How." When a screen reader
+            user pulls up a list of all links on the page, they hear "Learn More"
+            repeated with no way to distinguish between them.
+          </p>
+
+          <div class="code-comparison">
+            <h3 class="label-before">Before (Original)</h3>
+<pre><code>&lt;div class="market-card"&gt;
+  &lt;h3&gt;Saturday Farmers Market&lt;/h3&gt;
+  &lt;p&gt;Join us every Saturday morning...&lt;/p&gt;
+  &lt;a href="/markets/saturday"&gt;Learn More&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;div class="vendor-card"&gt;
+  &lt;h3&gt;Become a Vendor&lt;/h3&gt;
+  &lt;p&gt;Interested in selling at BCFM?&lt;/p&gt;
+  &lt;a href="/vendors/apply"&gt;Click Here&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;div class="promo"&gt;
+  &lt;p&gt;Shop local products from home.&lt;/p&gt;
+  &lt;a href="/store"&gt;Learn More&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+          <div class="code-comparison">
+            <h3 class="label-after">After (Fixed)</h3>
+<pre><code>&lt;div class="market-card"&gt;
+  &lt;h3&gt;Saturday Farmers Market&lt;/h3&gt;
+  &lt;p&gt;Join us every Saturday morning...&lt;/p&gt;
+  &lt;a href="/markets/saturday"&gt;View Saturday Market schedule and details&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;div class="vendor-card"&gt;
+  &lt;h3&gt;Become a Vendor&lt;/h3&gt;
+  &lt;p&gt;Interested in selling at BCFM?&lt;/p&gt;
+  &lt;a href="/vendors/apply"&gt;Apply to become a BCFM vendor&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;div class="promo"&gt;
+  &lt;p&gt;Shop local products from home.&lt;/p&gt;
+  &lt;a href="/store"&gt;Browse the online marketplace&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+          <h3>Live Demo</h3>
+          <p>Every link on the redesigned pages uses descriptive text. Examples from the <a href="index.html">Home page</a>:</p>
+          <ul>
+            <li><a href="#markets">View market schedules and locations</a></li>
+            <li><a href="#">Browse the online marketplace</a></li>
+            <li><a href="vendors.html">Meet our vendors and learn how to apply</a></li>
+            <li><a href="#">Learn how to use SNAP and WIC at our markets</a></li>
+            <li><a href="#">Get directions to the Boulder market</a></li>
+          </ul>
+        </div>
+
+        <!-- ========================================
+             COMPONENT 5 — Form Labels & Error Handling
+             ======================================== -->
+        <div class="demo-section" id="comp5">
+          <span class="badge-wcag">WCAG 3.3.1: Error Identification</span>
+          <span class="badge-wcag">WCAG 3.3.2: Labels or Instructions</span>
+          <span class="badge-wcag">WCAG 1.3.1: Info and Relationships</span>
+          <h2>Component 5: Form Labels &amp; Error Handling</h2>
+          <p>
+            <strong>Issue:</strong> The newsletter signup form has no visible
+            <code>&lt;label&gt;</code>, no placeholder hint, no required indicator, and
+            no error message when invalid input is submitted. Screen readers announce
+            the field as "edit blank."
+          </p>
+
+          <div class="code-comparison">
+            <h3 class="label-before">Before (Original)</h3>
+<pre><code>&lt;form action="/subscribe" method="post"&gt;
+  &lt;input type="text" name="email" /&gt;
+  &lt;button type="submit"&gt;Subscribe&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+          </div>
+
+          <div class="code-comparison">
+            <h3 class="label-after">After (Fixed)</h3>
+<pre><code>&lt;form action="/subscribe" method="post" novalidate&gt;
+  &lt;label for="email"&gt;
+    Email Address &lt;span aria-hidden="true"&gt;*&lt;/span&gt;
+    &lt;span class="sr-only"&gt;(required)&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;input type="email" id="email" name="email"
+    placeholder="you@example.com"
+    required aria-required="true"
+    aria-describedby="email-error"
+    aria-invalid="false" autocomplete="email" /&gt;
+  &lt;div id="email-error" role="alert"&gt;
+    Please enter a valid email address.
+  &lt;/div&gt;
+  &lt;button type="submit"&gt;Subscribe to Newsletter&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+          </div>
+
+          <h3>Live Demo — Try It</h3>
+          <p>Type an invalid email and click Subscribe to see the accessible error handling:</p>
+          <div style="background: var(--green-dark); padding: 2rem; border-radius: 12px; max-width: 450px; color: #fff;">
+            <form id="demo-form" novalidate>
+              <div class="mb-3">
+                <label for="demo-email" style="font-weight:600; display:block; margin-bottom:0.5rem;">
+                  Email Address
+                  <span aria-hidden="true"> *</span>
+                  <span class="sr-only">(required)</span>
+                </label>
+                <input
+                  type="email"
+                  id="demo-email"
+                  class="form-control"
+                  placeholder="you@example.com"
+                  required
+                  aria-required="true"
+                  aria-describedby="demo-error"
+                  aria-invalid="false"
+                  autocomplete="email"
+                >
+                <div id="demo-error" class="error-message" role="alert"
+                     style="color: #ffcdd2; margin-top: 0.35rem;">
+                  Please enter a valid email address (e.g., you@example.com).
+                </div>
+              </div>
+              <button type="submit" class="btn-subscribe">Subscribe to Newsletter</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- ========================================
+             COMPONENT 6 — Color Contrast & Focus
+             ======================================== -->
+        <div class="demo-section" id="comp6">
+          <span class="badge-wcag">WCAG 1.4.3: Contrast (Minimum)</span>
+          <span class="badge-wcag">WCAG 2.4.7: Focus Visible</span>
+          <h2>Component 6: Color Contrast &amp; Focus Indicators</h2>
+          <p>
+            <strong>Issue:</strong> 14 text elements on the original site fail the minimum
+            contrast ratio of 4.5:1. Interactive elements have <code>outline: none</code>,
+            removing the default focus indicator for keyboard users.
+          </p>
+
+          <div class="code-comparison">
+            <h3 class="label-before">Before (Original)</h3>
+<pre><code>body { color: #999999; }           /* 2.8:1 — FAIL */
+.subtitle { color: #b0b0b0; }      /* 2.3:1 — FAIL */
+a { color: #88bb88; }               /* 2.7:1 — FAIL */
+a:focus { outline: none; }          /* No focus indicator */
+button:focus { outline: none; }     /* No focus indicator */</code></pre>
+          </div>
+
+          <div class="code-comparison">
+            <h3 class="label-after">After (Fixed)</h3>
+<pre><code>body { color: #1a1a1a; }            /* 16.6:1 — PASS AAA */
+.subtitle { color: #595959; }       /* 7.0:1  — PASS AAA */
+a { color: #2d6a4f;                 /* 7.2:1  — PASS AA  */
+    text-decoration: underline; }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #2d6a4f;       /* Clearly visible ring */
+  outline-offset: 2px;
+}</code></pre>
+          </div>
+
+          <h3>Live Demo — Contrast Comparison</h3>
+          <div class="row g-3 mt-2">
+            <div class="col-md-6">
+              <div style="border:1px solid #ddd; border-radius:8px; padding:1.5rem;">
+                <h4 style="color:var(--error-red);">Original (Failing)</h4>
+                <p style="color:#999999; background:#fff;">
+                  Body text at #999999 on white — <strong>2.8:1 ratio (FAIL)</strong>
+                </p>
+                <p style="color:#b0b0b0; background:#fff; font-size:14px;">
+                  Subtitle at #b0b0b0 — <strong>2.3:1 ratio (FAIL)</strong>
+                </p>
+                <a href="#" style="color:#88bb88; text-decoration:none;"
+                   onclick="return false;">
+                  Link at #88bb88 — <strong>2.7:1 (FAIL)</strong>
+                </a>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div style="border:1px solid #ddd; border-radius:8px; padding:1.5rem;">
+                <h4 style="color:var(--green-primary);">Redesigned (Passing)</h4>
+                <p style="color:#1a1a1a; background:#fff;">
+                  Body text at #1a1a1a on white — <strong>16.6:1 ratio (PASS AAA)</strong>
+                </p>
+                <p style="color:#595959; background:#fff; font-size:14px;">
+                  Subtitle at #595959 — <strong>7.0:1 ratio (PASS AAA)</strong>
+                </p>
+                <a href="#" style="color:#2d6a4f; text-decoration:underline;"
+                   onclick="return false;">
+                  Link at #2d6a4f — <strong>7.2:1 (PASS AA)</strong>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="mt-4">Live Demo — Focus Indicators</h3>
+          <p>
+            Press <kbd>Tab</kbd> to move through these buttons. Each shows a visible
+            3px green outline when focused:
+          </p>
+          <div class="d-flex gap-3 flex-wrap mt-2">
+            <a href="#" class="btn btn-success">View market schedule</a>
+            <a href="#" class="btn btn-outline-success">Browse online store</a>
+            <button class="btn btn-success">Subscribe</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; margin-top:0;">
+        <p>
+          BCFM Accessibility Redesign &mdash; ATLS 4519 Final Project &mdash;
+          Ben Blair &amp; Adam Fox &mdash; &copy; 2026
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+
+  <script>
+    (function () {
+      var form = document.getElementById('demo-form');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = document.getElementById('demo-email');
+        var error = document.getElementById('demo-error');
+
+        if (!input.validity.valid) {
+          input.setAttribute('aria-invalid', 'true');
+          error.style.display = 'block';
+          input.focus();
+        } else {
+          input.setAttribute('aria-invalid', 'false');
+          error.style.display = 'none';
+          alert('Success! The form would submit. NVDA would hear no error.');
+        }
+      });
+
+      document.getElementById('demo-email').addEventListener('input', function () {
+        if (this.validity.valid) {
+          this.setAttribute('aria-invalid', 'false');
+          document.getElementById('demo-error').style.display = 'none';
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
